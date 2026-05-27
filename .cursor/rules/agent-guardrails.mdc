@@ -1,0 +1,22 @@
+---
+description: Safety guardrails for Mailchimp Auto-Automation Agent
+globs:
+  - agent/**
+  - scripts/**
+  - findings/**
+  - reports/**
+  - screenshots/**
+---
+
+# Auto-Automation Agent guardrails
+
+When running or editing Auto-Automation Agent artifacts:
+
+1. **Never** commit `.env`, `findings/*.jsonl`, or `screenshots/`.
+2. **Draft-only** Mailchimp journeys; do not activate flows or send to production audiences.
+3. Use skill: `.cursor/skills/auto-automation/SKILL.md`.
+4. Findings must use 8-stage taxonomy (stages 1–8) and validate against `schemas/findings-schema.json`.
+5. Label reports as qualitative N=1 scripted journey, not statistical VoC.
+6. Test audience only — list `Scrawler QA`, tags prefixed `scrawler-`.
+7. Credentials from environment only — never hardcode `MC_EMAIL` / `MC_PASSWORD`.
+8. Stop if: login fails twice, same step deadlocks three times, or "flow is live" banner appears.

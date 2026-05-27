@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailchimp-auto-automation-agent"
+version = "0.1.0"
+description = "Automated UX audit agent for Mailchimp Customer Journey Builder"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Deepak Prabhakara"}
+]
+keywords = ["mailchimp", "automation", "ux-audit", "browser-automation", "playwright"]
+
+dependencies = [
+    "playwright>=1.40.0",
+]
+
+[project.optional-dependencies]
+bigquery = ["google-cloud-bigquery>=3.13.0"]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+auto-audit = "scripts.run_audit:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["agent*"]
